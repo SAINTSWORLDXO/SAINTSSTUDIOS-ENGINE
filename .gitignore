@@ -1,0 +1,16 @@
+.runtime/
+production/assets/*
+production/projects/*
+renders/*
+node_modules/
+.remotion/
+__pycache__/
+.DS_Store
+.env*
+*.mp4
+*.mov
+*.safetensors
+*.pth
+*.pt
+!production/assets/.gitkeep
+!production/projects/.gitkeep

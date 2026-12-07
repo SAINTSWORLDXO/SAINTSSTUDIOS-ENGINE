@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+shell_binary=$(find "$root/node_modules/.remotion" -type f -name chrome-headless-shell -print -quit)
+if [ -z "$shell_binary" ]; then
+  printf '%s\n' 'Install the Remotion browser with npx remotion browser ensure.' >&2
+  exit 1
+fi
+exec "$shell_binary" --single-process --disable-gpu --no-zygote "$@"

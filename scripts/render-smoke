@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$root"
+ffmpeg="$root/.runtime/bin/ffmpeg"
+"$ffmpeg" -hide_banner -loglevel error -y \
+  -loop 1 -framerate 24 -i public/pipeline-source.png \
+  -loop 1 -framerate 24 -i renders/sam2-mask.png \
+  -loop 1 -framerate 24 -i renders/relative-depth.png \
+  -i renders/speech-test.wav \
+  -filter_complex '[0:v][1:v][2:v]hstack=inputs=3,scale=960:180,format=yuv420p[video]' \
+  -map '[video]' -map 3:a -t 4 -c:v libx264 -c:a aac -movflags +faststart renders/ffmpeg-smoke.mp4
+"$ffmpeg" -hide_banner -v error -i renders/ffmpeg-smoke.mp4 -f null -

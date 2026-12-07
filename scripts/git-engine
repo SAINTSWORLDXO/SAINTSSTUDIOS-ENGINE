@@ -1,0 +1,3 @@
+#!/bin/sh
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+exec git --git-dir="$root/.runtime/git-metadata" --work-tree="$root" "$@"
